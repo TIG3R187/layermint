@@ -1,0 +1,11 @@
+{
+  "name": "layermint",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": ["layermint-extension", "layermint-web", "infra"],
+  "scripts": {
+    "dev:extension": "pnpm --filter layermint-extension dev",
+    "dev:web": "pnpm --filter layermint-web dev"
+  }
+}
+

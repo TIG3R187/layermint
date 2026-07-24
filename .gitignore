@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.next/
+**/.output/
+out/
+
+# Tool caches / generated
+**/.wxt/
+.temp/
+**/.temp/
+.branches/
+**/.branches/
+artifacts/
+
+# Logs
+*.log
+
+# Env files (keep examples)
+.env*
+**/.env*
+!.env.example
+!**/.env.example
+
+# Editor
+/.vscode

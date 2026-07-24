@@ -1,0 +1,9 @@
+{
+  "name": "layermint-supabase-tests",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "jsdom": "^21.1.0"
+  }
+}
+

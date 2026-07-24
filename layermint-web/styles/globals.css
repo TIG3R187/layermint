@@ -1,0 +1,314 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-ink: #0d1324;
+  --color-paper: #f8fafc;
+  --color-paper-muted: #dbe4f3;
+  --color-line: rgba(148, 163, 184, 0.2);
+  --color-panel: rgba(10, 17, 31, 0.76);
+  --color-panel-soft: rgba(255, 255, 255, 0.05);
+  --color-accent: #57d4ff;
+  --color-accent-soft: rgba(87, 212, 255, 0.16);
+  --color-success: #3ad9a4;
+  --color-warning: #f7b955;
+  --color-danger: #ff7a8f;
+  --radius-shell: 28px;
+}
+
+html,
+body {
+  min-height: 100%;
+  background-color: #040814;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+  background:
+    radial-gradient(circle at top left, rgba(87, 212, 255, 0.16), transparent 32%),
+    radial-gradient(circle at top right, rgba(114, 91, 255, 0.18), transparent 28%),
+    linear-gradient(180deg, #040814 0%, #081120 42%, #0d1d31 100%);
+}
+
+body {
+  margin: 0;
+  color: #edf4ff;
+  background:
+    radial-gradient(circle at top left, rgba(87, 212, 255, 0.16), transparent 32%),
+    radial-gradient(circle at top right, rgba(114, 91, 255, 0.18), transparent 28%),
+    linear-gradient(180deg, #040814 0%, #081120 42%, #0d1d31 100%);
+  font-family: "Sora", "Segoe UI", sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(87, 212, 255, 0.28);
+  color: white;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.04em;
+  }
+
+  p {
+    color: rgba(219, 228, 243, 0.82);
+  }
+}
+
+@layer components {
+  .app-shell {
+    @apply relative isolate min-h-screen overflow-x-hidden;
+  }
+
+  .app-shell::before {
+    content: '';
+    @apply pointer-events-none fixed inset-0 opacity-30;
+    background-image: theme('backgroundImage.grid');
+    background-size: 72px 72px;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent);
+  }
+
+  .app-shell::after {
+    content: '';
+    @apply pointer-events-none fixed inset-0;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(87, 212, 255, 0.18), transparent 22%),
+      radial-gradient(circle at 88% 10%, rgba(127, 90, 240, 0.16), transparent 24%),
+      radial-gradient(circle at 50% 100%, rgba(53, 189, 255, 0.08), transparent 26%);
+    opacity: 0.8;
+  }
+
+  .section-wrap {
+    @apply relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6;
+  }
+
+  .panel {
+    @apply border shadow-panel backdrop-blur-xl;
+    border-color: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-shell);
+  }
+
+  .card {
+    @apply border shadow-panel backdrop-blur-xl;
+    border-color: rgba(255, 255, 255, 0.1);
+    background: rgba(2, 6, 23, 0.5);
+    border-radius: 24px;
+    padding: 1.25rem;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-[0.22em];
+    border-color: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .stat-pill {
+    @apply inline-flex items-center rounded-full border px-3 py-1 text-sm;
+    border-color: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:-translate-y-0.5 sm:px-5 sm:py-3 sm:text-base;
+    background: linear-gradient(135deg, #57d4ff 0%, #8dffcb 100%);
+    box-shadow: 0 18px 35px rgba(87, 212, 255, 0.24);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-white transition sm:px-5 sm:py-3 sm:text-base;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .muted {
+    color: rgba(219, 228, 243, 0.68);
+  }
+
+  .field {
+    @apply w-full rounded-2xl border px-4 py-3 text-sm text-white outline-none transition focus:ring-2;
+    border-color: rgba(255, 255, 255, 0.1);
+    background: rgba(2, 6, 23, 0.6);
+  }
+
+  .field::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+  }
+
+  .field:focus {
+    border-color: rgba(103, 232, 249, 0.5);
+    --tw-ring-color: rgba(103, 232, 249, 0.25);
+  }
+
+  .metric-grid {
+    @apply grid gap-4 md:grid-cols-3;
+  }
+
+  .metric-card {
+    @apply rounded-3xl border p-5;
+    border-color: rgba(255, 255, 255, 0.08);
+    background: rgba(0, 0, 0, 0.2);
+  }
+
+  .divider {
+    @apply border-t;
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .nav-glass {
+    position: relative;
+    overflow: hidden;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background:
+      linear-gradient(135deg, rgba(7, 13, 26, 0.82), rgba(11, 21, 43, 0.58)),
+      rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(22px) saturate(190%);
+    box-shadow:
+      0 24px 60px rgba(2, 8, 23, 0.42),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  .nav-glass::before {
+    content: '';
+    position: absolute;
+    inset: 1px 1px auto;
+    height: 45%;
+    border-radius: 28px 28px 18px 18px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0));
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  .nav-glass::after {
+    content: '';
+    position: absolute;
+    left: 18%;
+    right: 18%;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(87, 212, 255, 0.72), transparent);
+    opacity: 0.78;
+    pointer-events: none;
+  }
+
+  .nav-link {
+    @apply rounded-full px-4 py-2 text-sm font-medium transition;
+    color: rgba(226, 232, 240, 0.72);
+  }
+
+  .nav-link:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+  }
+
+  .nav-link[data-active='true'] {
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+
+  .nav-mark {
+    @apply flex h-10 w-10 items-center justify-center rounded-2xl border text-sm font-semibold text-cyan-200 sm:h-11 sm:w-11 sm:text-base;
+    border-color: rgba(87, 212, 255, 0.22);
+    background: linear-gradient(180deg, rgba(87, 212, 255, 0.16), rgba(87, 212, 255, 0.05));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+
+  .nav-menu-button {
+    @apply inline-flex h-10 w-10 flex-col items-center justify-center rounded-2xl border transition sm:h-11 sm:w-11;
+    position: relative;
+    z-index: 1;
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.05);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .nav-menu-button span {
+    display: block;
+    width: 17px;
+    height: 2px;
+    border-radius: 999px;
+    background: white;
+    transition: transform 180ms ease, opacity 180ms ease;
+  }
+
+  .nav-menu-button span + span {
+    margin-top: 3px;
+  }
+
+  .nav-menu-button[data-open='true'] span:nth-child(1) {
+    transform: translateY(5px) rotate(45deg);
+  }
+
+  .nav-menu-button[data-open='true'] span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-menu-button[data-open='true'] span:nth-child(3) {
+    transform: translateY(-5px) rotate(-45deg);
+  }
+
+  .nav-primary-cta {
+    min-width: 84px;
+    padding-inline: 1rem;
+  }
+
+  .nav-secondary-cta {
+    min-width: 112px;
+  }
+
+  .nav-mobile-panel {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .nav-mobile-link {
+    @apply flex items-center justify-between rounded-2xl border px-4 py-3 text-sm font-medium transition;
+    border-color: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .nav-mobile-link[data-active='true'] {
+    color: white;
+    border-color: rgba(87, 212, 255, 0.24);
+    background: rgba(87, 212, 255, 0.1);
+  }
+
+  .nav-mobile-note {
+    @apply rounded-2xl border px-4 py-3 text-sm;
+    border-color: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.62);
+  }
+
+  @media (min-width: 640px) {
+    .nav-primary-cta {
+      min-width: 92px;
+      padding-inline: 1.25rem;
+    }
+  }
+}
+
