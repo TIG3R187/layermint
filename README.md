@@ -13,7 +13,7 @@ Bring a page. Follow an idea. See what grows.
 
 ### [Open the interactive demo](https://tig3r187.github.io/layermint/#studio) · [How it works](https://tig3r187.github.io/layermint/#guide) · [Install locally](#installation)
 
-The Pages URL becomes available after the included workflow is enabled and successfully deployed. See [deployment setup](docs/DEPLOYMENT.md).
+The demo is published through the included, verified-build GitHub Actions workflow. See [deployment setup](docs/DEPLOYMENT.md) to host your own fork.
 
 </div>
 
@@ -251,6 +251,8 @@ npm run demo:record
 ```
 
 Tests cover import sanitization, CSS restrictions, context redaction, undo/redo and branching, backup restoration, static exports, local-server limits, responsive previews, mobile layout, and genuine element selection. Provider responses are mocked; CI never needs an API key.
+
+The first public release passed 24 unit/generator tests and five Chromium tests on GitHub Actions. See [release validation](docs/RELEASE_VALIDATION.md) for the recorded checks and hosted verification.
 
 The recording script uses the bundled example and writes `docs/media/workbench.png`, `landing.png`, and `walkthrough.gif`. Review generated assets before committing them.
 

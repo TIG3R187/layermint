@@ -17,7 +17,7 @@ LayerMint 1.0 is a local-first UI redesign workbench, with readability and CSS l
 - [x] Export standalone HTML, HTML/CSS ZIP bundles, and editable JSON backups.
 - [x] Add landing page, usage guide, architecture, installation, contribution, and security docs.
 - [x] Add GitHub Actions checks and a GitHub Pages deployment workflow.
-- [ ] Enable GitHub Pages in the repository settings and confirm a successful public deployment.
+- [x] Enable GitHub Pages in the repository settings and confirm a successful public deployment.
 
 ## Next improvements
 
