@@ -132,14 +132,10 @@ img {
   letter-spacing: -1.3px;
 }
 .brand img {
-  width: 37px;
-  height: 37px;
-}
-.mint-word {
-  font-weight: 400;
-}
-.brand-dot {
-  color: var(--mint);
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  border-radius: 8px;
 }
 .app-header nav {
   display: flex;
@@ -1093,6 +1089,18 @@ img {
 .footer-brand > span {
   color: #64765c;
   font-size: 10px;
+}
+.footer-brand > img {
+  width: 27px;
+  height: 27px;
+  object-fit: contain;
+  border-radius: 5px;
+}
+.visual-top > span > img {
+  width: 21px;
+  height: 21px;
+  object-fit: contain;
+  border-radius: 4px;
 }
 .app-footer > div {
   display: flex;

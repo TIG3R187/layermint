@@ -11,6 +11,8 @@ const mime = {
   ".png": "image/png",
   ".gif": "image/gif",
   ".ico": "image/x-icon",
+  ".webmanifest": "application/manifest+json",
+  ".json": "application/json",
 };
 export async function startPreview(port) {
   await fs.access(path.join(root, "index.html"));

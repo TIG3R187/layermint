@@ -1,6 +1,10 @@
 <div align="center">
 
-<img src="docs/media/banner.svg" alt="LayerMint — a fresh layer of possibility" width="100%" />
+<img src="docs/media/layermint-logo.png" alt="LayerMint logo" width="180" />
+
+# LayerMint
+
+**A fresh layer of possibility.**
 
 **An open-source UI redesign workbench. A calmer reading studio. A hands-on CSS playground.**
 

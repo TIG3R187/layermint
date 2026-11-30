@@ -555,11 +555,8 @@ export default function App() {
       </a>
       <header className="app-header">
         <a className="brand" href="#home" aria-label="LayerMint home">
-          <img src={`${import.meta.env.BASE_URL}mark.svg`} alt="" />
-          <span>
-            layer<span className="mint-word">mint</span>
-            <span className="brand-dot">.</span>
-          </span>
+          <img src={`${import.meta.env.BASE_URL}logo.png`} alt="" />
+          <span>LayerMint</span>
         </a>
         <nav aria-label="Main navigation">
           <a className={page === "studio" ? "active" : ""} href="#studio">
@@ -1191,7 +1188,8 @@ export default function App() {
       )}
       <footer className="app-footer">
         <a className="footer-brand" href="#home">
-          <Layers size={17} /> LayerMint <span>— made for the curious.</span>
+          <img src={`${import.meta.env.BASE_URL}logo.png`} alt="" /> LayerMint
+          <span>— made for the curious.</span>
         </a>
         <div>
           <span>Local first. Open by nature.</span>
@@ -1606,7 +1604,8 @@ function Home({ onMode }: { onMode: (mode: Mode) => void }) {
             </span>
             <span>YOUR NEXT EXPLORATION</span>
             <span>
-              <Layers size={14} /> layermint
+              <img src={`${import.meta.env.BASE_URL}logo.png`} alt="" />{" "}
+              LayerMint
             </span>
           </div>
           <div className="visual-content">
