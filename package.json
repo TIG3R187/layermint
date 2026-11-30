@@ -1,11 +1,43 @@
 {
   "name": "layermint",
   "private": true,
-  "version": "0.1.0",
-  "workspaces": ["layermint-extension", "layermint-web", "infra"],
+  "version": "1.0.0",
+  "description": "A local-first UI redesign workbench, readability studio, and CSS learning playground.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "layermint-web",
+    "packages/core",
+    "packages/generator"
+  ],
   "scripts": {
-    "dev:extension": "pnpm --filter layermint-extension dev",
-    "dev:web": "pnpm --filter layermint-web dev"
+    "dev": "npm run dev --workspace layermint-web",
+    "dev:web": "npm run dev",
+    "dev:ai": "node --env-file-if-exists=.env packages/generator/server.mjs",
+    "build": "npm run build --workspace layermint-web",
+    "preview": "npm run preview --workspace layermint-web",
+    "type-check": "npm run type-check --workspace layermint-web",
+    "test": "vitest run",
+    "test:e2e": "node scripts/test-browser.mjs",
+    "check": "npm run type-check && npm test && npm run build",
+    "demo:record": "node scripts/record-demo.mjs",
+    "format": "prettier --write layermint-web/src packages scripts tests vitest.config.ts playwright.config.ts layermint-web/vite.config.ts package.json layermint-web/package.json layermint-web/tsconfig.json"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "gifenc": "1.0.3",
+    "jsdom": "31.0.1",
+    "pngjs": "7.0.0",
+    "prettier": "3.7.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vitest": "5.1.2"
+  },
+  "type": "module",
+  "overrides": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   }
 }
-

@@ -1,0 +1,9 @@
+{
+  "name": "@layermint/generator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@layermint/core": "1.0.0"
+  }
+}

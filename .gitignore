@@ -26,3 +26,9 @@ artifacts/
 
 # Editor
 /.vscode
+
+# Release tooling
+*.tsbuildinfo
+playwright-report/
+test-results/
+.cache/

@@ -1,0 +1,14 @@
+{
+  "name": "@layermint/core",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./css": "./src/css.mjs"
+  },
+  "dependencies": {
+    "css-tree": "3.2.1",
+    "dompurify": "3.5.0"
+  }
+}
