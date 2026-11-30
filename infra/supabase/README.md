@@ -47,7 +47,7 @@ Dashboard method:
 CLI method:
 
 ```bash
-supabase functions deploy generate-rule --project-ref <your-project-ref> --no-verify
+supabase functions deploy generate-rule --project-ref <your-project-ref>
 # To test locally:
 supabase functions serve generate-rule
 ```

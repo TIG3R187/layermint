@@ -4,9 +4,23 @@ import { logEvent } from '../lib/logger';
 import type { PreviewResponse } from '../lib/types';
 
 declare const __LAYERMINT_GENERATE_RULE_URL__: string;
+declare const __LAYERMINT_SUPABASE_KEY__: string;
 
 const DEFAULT_GENERATE_RULE_URL = __LAYERMINT_GENERATE_RULE_URL__ || 'http://127.0.0.1:8787/generate-rule';
 const GENERATOR_URL_KEY = 'layermint.generateRuleUrl';
+
+// Supabase publishable/anon key. Public by design — safe to ship in the bundle.
+// Sent so the function can stay deployed WITH jwt verification instead of --no-verify-jwt.
+const SUPABASE_KEY = typeof __LAYERMINT_SUPABASE_KEY__ === 'string' ? __LAYERMINT_SUPABASE_KEY__ : '';
+
+function buildRequestHeaders() {
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+  if (SUPABASE_KEY) {
+    headers.Authorization = `Bearer ${SUPABASE_KEY}`;
+    headers.apikey = SUPABASE_KEY;
+  }
+  return headers;
+}
 
 function buildDeterministicTestPayload() {
   return {
@@ -41,7 +55,7 @@ async function fetchWithTimeout(url: string, body: unknown): Promise<PreviewResp
   try {
     const response = await fetch(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: buildRequestHeaders(),
       body: JSON.stringify(body),
       signal: controller.signal,
     });

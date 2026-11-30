@@ -26,11 +26,18 @@ const defaultGenerateRuleUrl =
   readEnvValue(repoEnvPath, 'NEXT_PUBLIC_GENERATE_RULE_URL') ||
   'http://127.0.0.1:8787/generate-rule';
 
+const supabaseKey =
+  readEnvValue(extensionEnvPath, 'LAYERMINT_SUPABASE_KEY') ||
+  readEnvValue(repoEnvPath, 'NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY') ||
+  readEnvValue(repoEnvPath, 'NEXT_PUBLIC_SUPABASE_ANON_KEY') ||
+  '';
+
 export default defineConfig({
   manifestVersion: 3,
   vite: () => ({
     define: {
       __LAYERMINT_GENERATE_RULE_URL__: JSON.stringify(defaultGenerateRuleUrl),
+      __LAYERMINT_SUPABASE_KEY__: JSON.stringify(supabaseKey),
     },
     optimizeDeps: {
       include: ['react', 'react-dom/client'],

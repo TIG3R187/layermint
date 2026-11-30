@@ -3,7 +3,8 @@
   "version": "0.0.0",
   "private": true,
   "dependencies": {
-    "jsdom": "^21.1.0"
+    "@anthropic-ai/sdk": "^0.120.0",
+    "jsdom": "^21.1.0",
+    "zod": "^4.4.3"
   }
 }
-
