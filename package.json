@@ -26,11 +26,11 @@
     "format": "prettier --write layermint-web/src packages scripts tests vitest.config.ts playwright.config.ts layermint-web/vite.config.ts package.json layermint-web/package.json layermint-web/tsconfig.json"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.65.2",
     "gifenc": "1.0.3",
     "jsdom": "31.0.1",
     "pngjs": "7.0.0",
-    "prettier": "3.7.4",
+    "prettier": "3.10.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "vitest": "5.1.2"
